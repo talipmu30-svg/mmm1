@@ -1,0 +1,10 @@
+[
+  {
+    "name": "labResultsPDC",
+    "policy": "OR('HospitalMSP.member','LabMSP.member')",
+    "requiredPeerCount": 1,
+    "maxPeerCount": 2,
+    "blockToLive": 0,
+    "memberOnlyRead": true
+  }
+]

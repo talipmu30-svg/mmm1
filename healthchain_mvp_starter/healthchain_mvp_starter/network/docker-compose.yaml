@@ -1,0 +1,46 @@
+version: '2'
+
+services:
+  orderer.example.com:
+    image: hyperledger/fabric-orderer:2.2
+    environment:
+      - ORDERER_GENERAL_LOGLEVEL=info
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+    ports:
+      - 7050:7050
+    command: orderer
+    volumes:
+      - ./configtx:/etc/hyperledger/fabric/configtx
+
+  peer0.hospital.example.com:
+    image: hyperledger/fabric-peer:2.2
+    environment:
+      - CORE_PEER_ID=peer0.hospital.example.com
+      - CORE_PEER_ADDRESS=peer0.hospital.example.com:7051
+    ports:
+      - 7051:7051
+    command: peer node start
+    volumes:
+      - ./crypto-config:/etc/hyperledger/fabric/crypto
+
+  peer0.lab.example.com:
+    image: hyperledger/fabric-peer:2.2
+    environment:
+      - CORE_PEER_ID=peer0.lab.example.com
+      - CORE_PEER_ADDRESS=peer0.lab.example.com:8051
+    ports:
+      - 8051:8051
+    command: peer node start
+    volumes:
+      - ./crypto-config:/etc/hyperledger/fabric/crypto
+
+  peer0.primarycare.example.com:
+    image: hyperledger/fabric-peer:2.2
+    environment:
+      - CORE_PEER_ID=peer0.primarycare.example.com
+      - CORE_PEER_ADDRESS=peer0.primarycare.example.com:9051
+    ports:
+      - 9051:9051
+    command: peer node start
+    volumes:
+      - ./crypto-config:/etc/hyperledger/fabric/crypto
